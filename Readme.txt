@@ -1,43 +1,132 @@
-Introduction au projet : NLP Sentiment Analysis sur IMDb
+NLP Sentiment Analysis - IMDb Movie Reviews
+Description
 
-Dans ce projet, je souhaite construire un modèle de Natural Language Processing (NLP) capable de prédire le sentiment des critiques de films. L’objectif est de classer chaque critique comme positive ou négative.
+Dans ce projet, j’ai construit un modèle de Natural Language Processing (NLP) pour effectuer une analyse de sentiment sur les critiques de films IMDb.
+L’objectif était de prédire si une critique est positive ou négative, en utilisant un modèle de Naive Bayes avec un prétraitement complet du texte.
 
-J’ai choisi ce projet pour plusieurs raisons :
+Objectifs
 
-Montrer que je maîtrise les techniques de NLP classiques, comme le prétraitement du texte, la vectorisation et l’entraînement de modèles.
+Prétraiter et nettoyer les données textuelles (tokenization, suppression des stopwords, stemming).
 
-Créer un pipeline complet, depuis les données brutes jusqu’aux prédictions sur de nouvelles phrases.
+Convertir les textes en matrice de caractéristiques avec CountVectorizer.
 
-Démontrer ma capacité à analyser, visualiser et modéliser des données textuelles de manière professionnelle.
+Entraîner un modèle de classification Naive Bayes.
 
-Le dataset que j’utilise est celui des IMDb Movie Reviews fourni par Stanford :
+Évaluer le modèle sur le jeu de test avec précision, rappel, f1-score et accuracy.
 
-Les données sont organisées en dossiers train et test, chacun contenant les sous-dossiers pos et neg.
+Tester le modèle sur des phrases écrites manuellement.
 
-Chaque fichier texte correspond à une critique de film.
+Visualiser les données et le vocabulaire important.
 
-Comme les fichiers ne contiennent pas directement de label numérique, j’ai créé un DataFrame avec trois colonnes :
+Structure du projet
+nlp-sentiment-analysis/
+│
+├─ data/               # Dataset IMDb
+│  └─ aclImdb/
+│
+├─ models/             # Modèles sauvegardés
+├─ images/             # Plots et visualisations
+├─ src/                # Scripts Python
+├─ README.md           # Ce fichier
 
-review : le texte de la critique
+Résultats
+Aperçu des données
+review	sentiment	label
+Bromwell High is a cartoon comedy...	pos	1
+Homelessness (or Houselessness...)	pos	1
+Brilliant over-acting by Lesley Ann Warren...	pos	1
 
-sentiment : "pos" ou "neg"
+Distribution des classes :
 
-label : 1 pour positif, 0 pour négatif
+Positives : 12 500
 
-Voici le pipeline que j’ai mis en place pour ce projet :
+Négatives : 12 500
 
-Préparation des données : lecture des fichiers et création des DataFrames train et test.
+Modèle et performance
 
-Analyse exploratoire : visualisation de la répartition des classes, longueur des critiques, nuage de mots.
+Modèle utilisé : Naive Bayes
 
-Prétraitement du texte : mise en minuscules, suppression des stopwords, nettoyage du texte.
+Taille du vocabulaire : 5000
 
-Vectorisation : transformation des textes en vecteurs numériques avec TF-IDF.
+Accuracy sur le test : 84,2%
 
-Entraînement du modèle : Naive Bayes (et éventuellement d’autres modèles).
+Classification report :
 
-Évaluation : mesure de la précision, matrice de confusion et classification report.
+              precision    recall  f1-score   support
+           0       0.83      0.86      0.84     12500
+           1       0.85      0.83      0.84     12500
 
-Prédiction sur de nouvelles phrases : tester le modèle sur des exemples personnalisés.
+Tests manuels
+Texte	Sentiment prédit
+I absolutely loved this movie! The acting was amazing...	Positif
+This was the worst film I have ever seen. Totally boring...	Négatif
+The movie had some good moments, but overall it was disappointing.	Négatif
+Visualisations
 
-Sauvegarde du modèle : pour pouvoir le réutiliser dans d’autres projets ou applications.
+Nuages de mots pour les critiques positives et négatives
+
+Histogrammes de distribution des sentiments
+
+Exemple de tokenisation et nettoyage du texte
+
+(Les images sont disponibles dans le dossier images/)
+
+
+
+
+Instructions pour utiliser le projet
+
+Cloner le dépôt :
+
+git clone https://github.com/Oussama-Sahli/nlp-sentiment-analysis.git
+
+
+Installer les dépendances :
+
+pip install -r requirements.txt
+
+
+Exécuter le script principal :
+
+python src/main.py
+
+
+Tester le modèle avec vos propres phrases :
+
+from src.predict import predict_sentiment
+predict_sentiment("Votre phrase ici")
+
+Comment j’ai mis le projet sur GitHub via Anaconda Prompt
+
+Aller dans le dossier du projet :
+
+cd "C:\Users\osahl\Documents\Git_hub_Oussama\nlp-sentiment-analysis"
+
+
+Initialiser Git et configurer l’utilisateur :
+
+git init
+git config --global user.name "Oussama-Sahli"
+git config --global user.email "oussama.sahli.personal@gmail.com"
+
+
+Ajouter le dépôt distant :
+
+git remote add origin https://github.com/Oussama-Sahli/nlp-sentiment-analysis.git
+git remote -v  # Vérifier le remote
+
+
+Ajouter tous les fichiers et faire un commit :
+
+git add .
+git commit -m "Premier projet NLP : analyse de sentiment IMDb avec Naive Bayes"
+
+
+Pousser sur GitHub :
+
+git branch -M main
+git push -u origin main
+
+
+Git a ouvert le navigateur pour authentification ou demandé le token GitHub.
+Après ça, le projet était en ligne et visible sur mon compte GitHub.
